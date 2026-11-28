@@ -1,0 +1,53 @@
+databases:
+  - name: sanrice-db
+    plan: free
+    region: singapore
+
+services:
+  # Django API + admin panel
+  - type: web
+    name: sanrice-api
+    runtime: python
+    plan: free
+    region: singapore
+    rootDir: backend
+    buildCommand: bash build.sh
+    startCommand: gunicorn config.wsgi:application
+    healthCheckPath: /api/health/
+    envVars:
+      - key: PYTHON_VERSION
+        value: "3.12.8"
+      - key: DEBUG
+        value: "False"
+      - key: SECRET_KEY
+        generateValue: true
+      - key: DATABASE_URL
+        fromDatabase:
+          name: sanrice-db
+          property: connectionString
+      # Render asks for these when the Blueprint is first created
+      - key: CORS_ALLOWED_ORIGINS
+        sync: false
+      - key: SEED_DATA
+        sync: false
+      - key: DJANGO_SUPERUSER_USERNAME
+        sync: false
+      - key: DJANGO_SUPERUSER_EMAIL
+        sync: false
+      - key: DJANGO_SUPERUSER_PASSWORD
+        sync: false
+
+  # React website
+  - type: web
+    name: sanrice-web
+    runtime: static
+    rootDir: frontend
+    buildCommand: npm ci && npm run build
+    staticPublishPath: dist
+    envVars:
+      - key: VITE_API_URL
+        sync: false
+    routes:
+      - type: rewrite
+        source: /*
+        destination: /index.html
