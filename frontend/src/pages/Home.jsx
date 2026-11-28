@@ -24,8 +24,18 @@ export default function Home() {
       {/* Hero */}
       <section className="home-hero">
         <div className="home-hero__text">
-          <h1>A Legacy of Purity. A Promise of Quality.</h1>
+          <h1>SAN Rice</h1>
           <p className="eyebrow">Quality in every grain, trust in every meal</p>
+          <div className="home-hero__more">
+            <p>
+              From paddy trading to our own rice factory, SAN Rice is built on determination, experience and the
+              trust of our customers.
+            </p>
+            <div className="home-hero__actions">
+              <Link to="/products" className="btn btn--red">View Products</Link>
+              <Link to="/contact" className="btn btn--outline">Contact Us</Link>
+            </div>
+          </div>
         </div>
         <img
           className="home-hero__img"
@@ -35,7 +45,18 @@ export default function Home() {
       </section>
 
       {/* Brand film */}
-      <VideoShowcase />
+      <VideoShowcase>
+        <h2>Quality in Every Grain.</h2>
+        <p>
+          We bring you rice grown with care by the farmers of our land, carefully sourced, cleaned and packed
+          for everyday cooking.
+        </p>
+        <p>
+          SAN Rice reaches homes across Tamil Nadu, Karnataka, Andhra Pradesh and Kerala, with export
+          connections to Dubai and Saudi Arabia.
+        </p>
+        <Link to="/about" className="btn btn--red">Our Story</Link>
+      </VideoShowcase>
 
       {/* Promise + story cards */}
       <section className="section">

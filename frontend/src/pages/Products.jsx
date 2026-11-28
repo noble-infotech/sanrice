@@ -2,9 +2,8 @@ import { useSearchParams } from "react-router-dom";
 import useApi from "../hooks/useApi";
 import { getProducts } from "../api/client";
 import { useSite } from "../context/SiteContext";
-import PageHero from "../components/PageHero";
 import ProductGrid from "../components/ProductGrid";
-import productsHero from "../assets/images/products-hero.webp";
+import heroBags from "../assets/images/hero-bags.webp";
 
 export default function Products() {
   const [params, setParams] = useSearchParams();
@@ -17,7 +16,10 @@ export default function Products() {
 
   return (
     <>
-      <PageHero title="Our Products" image={productsHero} />
+      <section className="page-hero products-hero">
+        <img src={heroBags} alt="SAN Rice bags" />
+        <h1 className="page-hero__title">Our Products</h1>
+      </section>
 
       <section className="section">
         <div className="container">

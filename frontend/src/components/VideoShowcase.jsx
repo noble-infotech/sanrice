@@ -23,7 +23,7 @@ const PauseIcon = () => (
   <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden><path d="M6 5h4v14H6zM14 5h4v14h-4z" /></svg>
 );
 
-export default function VideoShowcase() {
+export default function VideoShowcase({ children }) {
   const videoRef = useRef(null);
   const [muted, setMuted] = useState(true);
   const [playing, setPlaying] = useState(false);
@@ -73,7 +73,7 @@ export default function VideoShowcase() {
 
   return (
     <section className="video-showcase" aria-label="SAN Rice brand film">
-      <div className="container">
+      <div className="container video-showcase__layout">
         <div className="video-showcase__frame">
           <video
             ref={videoRef}
@@ -101,6 +101,7 @@ export default function VideoShowcase() {
             </button>
           </div>
         </div>
+        {children && <div className="video-showcase__text">{children}</div>}
       </div>
     </section>
   );
