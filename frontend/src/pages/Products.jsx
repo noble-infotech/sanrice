@@ -18,7 +18,7 @@ export default function Products() {
     <>
       <section className="page-hero products-hero">
         <img src={heroBags} alt="SAN Rice bags" />
-        <h1 className="page-hero__title">Our Products</h1>
+       
       </section>
 
       <section className="section">
