@@ -63,14 +63,13 @@ export default function Home() {
         <div className="container promise">
           <div className="promise__intro">
             <h2 className="promise__heading">
-              From our farms,
+              Quality in Every  Grain,
               <br />
-              to your family,
-              <br />1 promise.
+              Trust in
+              <br />Every Meal.
             </h2>
             <p>
-              From paddy trading to our own rice factory, SAN Rice is built on determination, experience and the
-              trust of our customers.
+             From paddy trading to our own rice mill, our journey is built on hard work, good quality and customer trust.
             </p>
             <Link to="/about" className="btn btn--outline">Our Story</Link>
           </div>
