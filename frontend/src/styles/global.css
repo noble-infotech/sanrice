@@ -701,7 +701,7 @@ p { margin: 0 0 1em; }
   display: block;
   height: auto;
   min-height: 0;
-  padding: 0 0 22px;
+  padding: 0 px;
   background: #f6efe4;
   overflow: hidden;
 }
