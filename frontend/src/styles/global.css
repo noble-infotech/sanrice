@@ -696,3 +696,33 @@ p { margin: 0 0 1em; }
 .page-hero.products-hero { background: #f5f5eb; }
 .page-hero.products-hero::before { display: none; }
 .products-hero .page-hero__title { color: var(--ink); text-shadow: none; }
+/* Products header: zoomed rice packs fill the header */
+.page-hero.products-hero {
+  display: block;
+  height: auto;
+  min-height: 0;
+  padding: 0 0 22px;
+  background: #f6efe4;
+  overflow: hidden;
+}
+.page-hero.products-hero img {
+  position: static;
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 2.3;
+  object-fit: cover;
+  object-position: center 62%;
+  translate: none;
+  -webkit-mask: none;
+  mask: none;
+  animation: packsZoom 1.4s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+.page-hero.products-hero .page-hero__title {
+  text-align: center;
+  margin: 0;
+}
+@keyframes packsZoom {
+  from { opacity: 0; transform: scale(0.88); }
+  to { opacity: 1; transform: scale(1); }
+}
